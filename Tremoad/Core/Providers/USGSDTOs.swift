@@ -27,7 +27,7 @@ struct USGSFeatureDTO: Codable {
         guard let mag = properties.mag  else { return nil }
         return Earthquake(
             id : id,
-            place: properties.place ?? "konum bulunamadı",
+            place: properties.place ?? "Unknown location",
             magnitude: mag,
             latitude: geometry.coordinates[1],
             longitude: geometry.coordinates[0],

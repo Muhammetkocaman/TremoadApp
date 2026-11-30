@@ -20,9 +20,9 @@ struct ContentView: View {
             let provider = USGSProvider()
             do{
                 let earthquakes = try await provider.fetchEarthquakes()
-                print("DEPREM SAYISI \(earthquakes.count)")
+                print("Earthquake count: \(earthquakes.count)")
             }catch{
-                print("hata var \(error)")
+                print("UFailed to fetch earthquakes : \(error)")
             }
         }
     }

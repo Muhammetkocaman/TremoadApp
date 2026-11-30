@@ -9,10 +9,10 @@ import Foundation
 
 
 struct USGSProvider {
-   private let usgsUrl = URL(string: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson")!
+   private let usgsURL = URL(string: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson")!
 
     func fetchEarthquakes() async throws ->[Earthquake] {
-        let (data,_) = try await URLSession.shared.data(from: usgsUrl)
+        let (data,_) = try await URLSession.shared.data(from: usgsURL)
         let feed = try JSONDecoder().decode(USGSFeedDTO.self, from: data)
         return feed.features.compactMap{$0.toEarthquake()}
     }

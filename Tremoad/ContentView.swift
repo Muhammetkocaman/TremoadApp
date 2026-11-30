@@ -7,22 +7,28 @@
 
 import SwiftUI
 
+
+
 struct ContentView: View {
+
+    @State private var earthquakes : [Earthquake] = []
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        List(earthquakes){ earthquake in
+            HStack{
+                Text(earthquake.magnitude, format: .number.precision(.fractionLength(1)))
+                Text(earthquake.place)
+
+            }
+           }
+        .listStyle(.plain)
+
         .task {
             let provider = USGSProvider()
             do{
-                let earthquakes = try await provider.fetchEarthquakes()
-                print("Earthquake count: \(earthquakes.count)")
+                earthquakes = try await provider.fetchEarthquakes().filter{$0.magnitude >= 3}
             }catch{
-                print("UFailed to fetch earthquakes : \(error)")
+                print("Failed to fetch earthquakes : \(error)")
             }
         }
     }

@@ -16,6 +16,15 @@ struct ContentView: View {
             Text("Hello, world!")
         }
         .padding()
+        .task {
+            let provider = USGSProvider()
+            do{
+                let earthquakes = try await provider.fetchEarthquakes()
+                print("DEPREM SAYISI \(earthquakes.count)")
+            }catch{
+                print("hata var \(error)")
+            }
+        }
     }
 }
 

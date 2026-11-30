@@ -24,10 +24,11 @@ struct USGSFeatureDTO: Codable {
         guard geometry.coordinates.count >= 3  else {
             return nil
         }
+        guard let mag = properties.mag  else { return nil }
         return Earthquake(
             id : id,
-            place: properties.place,
-            magnitude: properties.mag,
+            place: properties.place ?? "konum bulunamadı",
+            magnitude: mag,
             latitude: geometry.coordinates[1],
             longitude: geometry.coordinates[0],
             depthKm: geometry.coordinates[2],
@@ -40,8 +41,8 @@ struct USGSFeatureDTO: Codable {
 
 
 struct USGSPropertiesDTO: Codable {
-    let mag: Double
-    let place: String
+    let mag: Double?
+    let place: String?
     let time: Int
 }
 

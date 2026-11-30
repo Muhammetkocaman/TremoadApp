@@ -24,9 +24,10 @@ struct ContentView: View {
                         Text(earthquake.place)
 
                     }
-                    .listStyle(.plain)
 
                 }
+                .listStyle(.plain)
+
             case .failed(let message):
                 Text(message)
             }

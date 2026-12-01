@@ -11,10 +11,11 @@ import SwiftUI
 
 struct ContentView: View {
 
-    @State private var state : LoadingState = .loading
+    @State private var viewModel = EarthquakeViewModel()
+
     var body: some View {
         Group{
-            switch state {
+            switch viewModel.state {
             case .loading:
                 ProgressView()
             case .loaded(let earthquakes):
@@ -39,7 +40,7 @@ struct ContentView: View {
                 }
                 .listStyle(.plain)
                 .refreshable {
-                    await loadEarthquakes()
+                    await viewModel.loadEarthquakes()
                 }
 
             case .failed(let message):
@@ -47,7 +48,7 @@ struct ContentView: View {
             }
         }
         .task {
-            await loadEarthquakes()
+            await  viewModel.loadEarthquakes()
         }
 
 
@@ -67,30 +68,9 @@ struct ContentView: View {
         }
     }
 
-    private func loadEarthquakes() async {
-
-        let provider = USGSProvider()
-        do{
-            let earthquakes = try await provider.fetchEarthquakes().filter{
-                $0.magnitude >= 3
-            }
-            state = .loaded(earthquakes)
-        }catch{
-            print("Failed to fetch earthquakes : \(error)")
-            state = .failed("Earthquakes could not be loaded.")
-        }
-
-
-    }
+  
 }
 
-
-
-enum LoadingState {
-    case loading
-    case loaded([Earthquake])
-    case failed(String)
-}
 
 #Preview {
     ContentView()

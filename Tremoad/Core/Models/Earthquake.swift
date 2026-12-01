@@ -1,7 +1,7 @@
 
 //  Created by Muhammet emin Kocaman on 30.11.2026
 import Foundation
-
+import CoreLocation
 struct Earthquake : Identifiable {
     let id: String
     let place: String
@@ -21,6 +21,10 @@ struct Earthquake : Identifiable {
         } else {
             return .minor
         }
+    }
+
+    var coordinate : CLLocationCoordinate2D {
+        return CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     }
 }
 

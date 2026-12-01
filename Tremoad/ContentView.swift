@@ -14,8 +14,17 @@ struct ContentView: View {
     @State private var viewModel = EarthquakeViewModel()
 
     var body: some View {
-      EarthquakeListView(viewModel: viewModel)
-            .task {
+        TabView{
+            EarthquakeListView(viewModel: viewModel)
+                .tabItem{
+                    Label("List",systemImage : "list.bullet")
+                }
+            EarthquakeMapView(viewModel: viewModel)
+                .tabItem{
+                    Label("Map",systemImage : "map")
+                }
+        }
+        .task {
             await  viewModel.loadEarthquakes()
         }
 

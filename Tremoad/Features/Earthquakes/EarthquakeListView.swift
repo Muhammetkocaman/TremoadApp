@@ -15,7 +15,7 @@ struct EarthquakeListView: View {
                             earthquake.magnitude,
                             format: .number.precision(.fractionLength(1))
                         )
-                        .foregroundStyle(color(for: earthquake.severity))
+                        .foregroundStyle(earthquake.severity.color)
                         VStack(alignment: .leading){
                             Text(earthquake.place)
                             Text(earthquake.date, format: .relative(presentation: .named))
@@ -38,18 +38,7 @@ struct EarthquakeListView: View {
             }
         }    }
 
-    private func color(for severity: Severity) -> Color{
-        switch severity {
-        case .minor:
-            return .green
-        case .moderate:
-            return .yellow
-        case .strong:
-            return .orange
-        case .major:
-            return .red
-        }
-    }}
+  }
 
 #Preview {
     EarthquakeListView(viewModel: EarthquakeViewModel())

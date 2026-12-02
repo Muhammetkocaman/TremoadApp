@@ -8,6 +8,7 @@ struct EarthquakeMapView : View {
             if case .loaded(let earthquakes) = viewModel.state {
                 ForEach(earthquakes) { earthquake in
                     Marker(earthquake.place, coordinate:earthquake.coordinate )
+                        .tint(earthquake.severity.color)
                 }
             }
         }

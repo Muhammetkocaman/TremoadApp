@@ -2,19 +2,20 @@ import SwiftUI
 import MapKit
 struct EarthquakeMapView : View {
     let viewModel : EarthquakeViewModel
-
+    @State private var selectedEarthquake : Earthquake?
     var body: some View{
-        Map {
-            if case .loaded(let earthquakes) = viewModel.state {
-                ForEach(earthquakes) { earthquake in
+        Map(selection :$selectedEarthquake) {
+                ForEach(viewModel.filteredEarthquakes) { earthquake in
                     Marker(earthquake.place, coordinate:earthquake.coordinate )
                         .tint(earthquake.severity.color)
+                        .tag(earthquake)
                 }
-            }
+
+        }
+        .sheet(item: $selectedEarthquake){ earthquake in EarthquakeDetailView(earthquake: earthquake)
         }
     }
 }
 
 #Preview {
-    EarthquakeMapView(viewModel: EarthquakeViewModel())
 }

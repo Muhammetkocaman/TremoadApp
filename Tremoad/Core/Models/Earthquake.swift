@@ -2,7 +2,7 @@
 //  Created by Muhammet emin Kocaman on 30.11.2026
 import Foundation
 import CoreLocation
-struct Earthquake : Identifiable {
+struct Earthquake : Identifiable,Hashable {
     let id: String
     let place: String
     let magnitude: Double

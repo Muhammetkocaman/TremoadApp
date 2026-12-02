@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct EarthquakeListView: View {
-    let viewModel: EarthquakeViewModel
+    @Bindable var  viewModel: EarthquakeViewModel
 
     var body: some View {
         NavigationStack{
@@ -9,8 +9,22 @@ struct EarthquakeListView: View {
                 switch viewModel.state {
                 case .loading:
                     ProgressView()
+                    
                 case .loaded(let earthquakes):
-                    List(earthquakes){ earthquake in
+                    VStack{
+                        Picker("Magnitude", selection: $viewModel.filter){
+                            ForEach(MagnitudeFilter.allCases,id : \.self) { filter in
+                                Text(filter.title)
+                                    .tag(filter)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .padding(.horizontal)
+
+                    }
+
+
+                    List(viewModel.filteredEarthquakes){ earthquake in
                         NavigationLink{
                             EarthquakeDetailView(earthquake: earthquake)
 

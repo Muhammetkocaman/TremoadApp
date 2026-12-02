@@ -5,13 +5,12 @@ struct EarthquakeMapView : View {
     @State private var selectedEarthquake : Earthquake?
     var body: some View{
         Map(selection :$selectedEarthquake) {
-            if case .loaded(let earthquakes) = viewModel.state {
-                ForEach(earthquakes) { earthquake in
+                ForEach(viewModel.filteredEarthquakes) { earthquake in
                     Marker(earthquake.place, coordinate:earthquake.coordinate )
                         .tint(earthquake.severity.color)
                         .tag(earthquake)
                 }
-            }
+
         }
         .sheet(item: $selectedEarthquake){ earthquake in EarthquakeDetailView(earthquake: earthquake)
         }

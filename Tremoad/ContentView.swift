@@ -20,7 +20,7 @@ struct ContentView: View {
                 .tabItem{
                     Label("List",systemImage : "list.bullet")
                 }
-            EarthquakeMapView(viewModel: viewModel)
+            EarthquakeMapView(locationManager: LocationManager(), viewModel: viewModel)
                 .tabItem{
                     Label("Map",systemImage : "map")
                 }

@@ -5,7 +5,7 @@
 //  Created by Muhammet emin Kocaman on 3.12.2026.
 //
 
-import Foundation
+import SwiftUI
 import CoreLocation
 
 @Observable

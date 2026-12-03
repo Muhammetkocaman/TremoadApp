@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreLocation
 
 struct EarthquakeListView: View {
     @Bindable var  viewModel: EarthquakeViewModel
@@ -22,7 +23,13 @@ struct EarthquakeListView: View {
                         .pickerStyle(.segmented)
                         .padding(.horizontal)
 
-                    
+                        if locationManager.authorizationStatus == .denied {
+                            Text("Location is off. Enable it in Settings to see distances.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+
+
 
                     if viewModel.filteredEarthquakes.isEmpty {
                         ContentUnavailableView(
@@ -33,7 +40,7 @@ struct EarthquakeListView: View {
                     }else {
                         List(viewModel.filteredEarthquakes){ earthquake in
                             NavigationLink{
-                                EarthquakeDetailView(earthquake: earthquake)
+                                EarthquakeDetailView(earthquake: earthquake, userLocation: locationManager.userLocation )
 
                             }label:{
                                 HStack{
@@ -47,15 +54,18 @@ struct EarthquakeListView: View {
                                         Text(earthquake.date, format: .relative(presentation: .named))
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
-                                        if let userLocation = locationManager.userLocation {
-                                            Text("\(earthquake.distance(from: userLocation), format: .number.precision(.fractionLength(0))) km away")
-                                                .font(.caption)
-                                                .foregroundStyle(.secondary)
-                                        }
 
+
+                                    }
+                                    Spacer()
+                                    if let userLocation = locationManager.userLocation {
+                                        Text("\(earthquake.distance(from: userLocation), format: .number.precision(.fractionLength(0))) km")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
                                     }
 
                                 }
+
                             }
                         }
                         .listStyle(.plain)

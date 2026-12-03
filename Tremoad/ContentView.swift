@@ -12,20 +12,22 @@ import SwiftUI
 struct ContentView: View {
 
     @State private var viewModel = EarthquakeViewModel()
+    @State private var locationManager = LocationManager()
 
     var body: some View {
         TabView{
-            EarthquakeListView(viewModel: viewModel)
+            EarthquakeListView(viewModel: viewModel, locationManager: locationManager)
                 .tabItem{
                     Label("List",systemImage : "list.bullet")
                 }
-            EarthquakeMapView(viewModel: viewModel)
+            EarthquakeMapView(locationManager: LocationManager(), viewModel: viewModel)
                 .tabItem{
                     Label("Map",systemImage : "map")
                 }
         }
         .task {
             await  viewModel.loadEarthquakes()
+            locationManager.requestPermission()
         }
 
  

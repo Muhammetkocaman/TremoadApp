@@ -30,9 +30,22 @@
 		F4B78D1430B9B24C00671E5B /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F4B78D4D30C18F3000671E5B /* Exceptions for "Tremoad" folder in "Tremoad" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F4B78CDE30B9AA9900671E5B /* Tremoad */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		F4B78CE130B9AA9900671E5B /* Tremoad */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F4B78D4D30C18F3000671E5B /* Exceptions for "Tremoad" folder in "Tremoad" target */,
+			);
 			path = Tremoad;
 			sourceTree = "<group>";
 		};
@@ -404,6 +417,8 @@
 				DEVELOPMENT_TEAM = YUSKNHLHTJ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Tremoad/Info.plist;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Tremoad uses your location to show how far earthquakes are from you.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -441,6 +456,8 @@
 				DEVELOPMENT_TEAM = YUSKNHLHTJ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Tremoad/Info.plist;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Tremoad uses your location to show how far earthquakes are from you.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

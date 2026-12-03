@@ -1,6 +1,7 @@
 import SwiftUI
 import MapKit
 struct EarthquakeMapView : View {
+    let locationManager : LocationManager
     let viewModel : EarthquakeViewModel
     @State private var selectedEarthquake : Earthquake?
     var body: some View{
@@ -10,9 +11,14 @@ struct EarthquakeMapView : View {
                         .tint(earthquake.severity.color)
                         .tag(earthquake)
                 }
+            UserAnnotation()
+
 
         }
-        .sheet(item: $selectedEarthquake){ earthquake in EarthquakeDetailView(earthquake: earthquake)
+        .mapControls{
+            MapUserLocationButton()
+        }
+        .sheet(item: $selectedEarthquake){ earthquake in EarthquakeDetailView(earthquake: earthquake, userLocation: locationManager.userLocation)
         }
     }
 }

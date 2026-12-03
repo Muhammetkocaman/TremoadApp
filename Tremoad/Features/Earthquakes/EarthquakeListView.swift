@@ -9,8 +9,8 @@ struct EarthquakeListView: View {
                 switch viewModel.state {
                 case .loading:
                     ProgressView()
-                    
-                case .loaded(let earthquakes):
+
+                case .loaded:
                     VStack{
                         Picker("Magnitude", selection: $viewModel.filter){
                             ForEach(MagnitudeFilter.allCases,id : \.self) { filter in
@@ -21,14 +21,20 @@ struct EarthquakeListView: View {
                         .pickerStyle(.segmented)
                         .padding(.horizontal)
 
-                    }
+                    
 
+                    if viewModel.filteredEarthquakes.isEmpty {
+                        ContentUnavailableView(
+                            "No Earthquakes",
+                            systemImage: "checkmark.circle",
+                            description: Text("Try a lower magnitude filter.")
+                        )
+                    }else {
+                        List(viewModel.filteredEarthquakes){ earthquake in
+                            NavigationLink{
+                                EarthquakeDetailView(earthquake: earthquake)
 
-                    List(viewModel.filteredEarthquakes){ earthquake in
-                        NavigationLink{
-                            EarthquakeDetailView(earthquake: earthquake)
-
-                        }label:{
+                            }label:{
                                 HStack{
                                     Text(
                                         earthquake.magnitude,
@@ -47,10 +53,13 @@ struct EarthquakeListView: View {
                                 }
                             }
                         }
-                    .listStyle(.plain)
-                    .refreshable {
-                        await viewModel.loadEarthquakes()
+                        .listStyle(.plain)
+                        .refreshable {
+                            await viewModel.loadEarthquakes()
+                        }
                     }
+
+                }
 
                 case .failed(let message):
                     Text(message)

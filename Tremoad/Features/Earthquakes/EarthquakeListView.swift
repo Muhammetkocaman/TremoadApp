@@ -2,6 +2,7 @@ import SwiftUI
 
 struct EarthquakeListView: View {
     @Bindable var  viewModel: EarthquakeViewModel
+    let locationManager : LocationManager
 
     var body: some View {
         NavigationStack{
@@ -44,9 +45,13 @@ struct EarthquakeListView: View {
                                     VStack(alignment: .leading){
                                         Text(earthquake.place)
                                         Text(earthquake.date, format: .relative(presentation: .named))
-
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
+                                        if let userLocation = locationManager.userLocation {
+                                            Text("\(earthquake.distance(from: userLocation), format: .number.precision(.fractionLength(0))) km away")
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                        }
 
                                     }
 
@@ -73,7 +78,3 @@ struct EarthquakeListView: View {
     }
 
 
-
-#Preview {
-    EarthquakeListView(viewModel: EarthquakeViewModel())
-}

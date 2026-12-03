@@ -16,7 +16,7 @@ struct ContentView: View {
 
     var body: some View {
         TabView{
-            EarthquakeListView(viewModel: viewModel)
+            EarthquakeListView(viewModel: viewModel, locationManager: locationManager)
                 .tabItem{
                     Label("List",systemImage : "list.bullet")
                 }

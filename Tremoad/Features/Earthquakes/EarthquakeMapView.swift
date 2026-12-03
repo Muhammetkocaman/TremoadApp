@@ -10,7 +10,12 @@ struct EarthquakeMapView : View {
                         .tint(earthquake.severity.color)
                         .tag(earthquake)
                 }
+            UserAnnotation()
 
+
+        }
+        .mapControls{
+            MapUserLocationButton()
         }
         .sheet(item: $selectedEarthquake){ earthquake in EarthquakeDetailView(earthquake: earthquake)
         }

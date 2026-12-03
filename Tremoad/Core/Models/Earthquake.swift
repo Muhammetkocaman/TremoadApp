@@ -26,6 +26,12 @@ struct Earthquake : Identifiable,Hashable {
     var coordinate : CLLocationCoordinate2D {
         return CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     }
+    func distance(from location: CLLocation)-> Double{
+        let earthquakeLocation = CLLocation(latitude: latitude, longitude: longitude)
+        let meters = earthquakeLocation.distance(from: location)
+        return meters / 1000 
+    }
+
 }
 
 enum Severity {

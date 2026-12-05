@@ -4,6 +4,7 @@ import SwiftUI
 class EarthquakeViewModel {
     private(set) var state: LoadingState = .loading
     var filter : MagnitudeFilter = .all
+    var sortOrder : SortOrder = .newest
 
     var filteredEarthquakes : [Earthquake]{
         guard case .loaded(let earthquakes) = state else {
@@ -24,7 +25,29 @@ class EarthquakeViewModel {
         }
 
     }
+
+
+    func sortedEarthquakes(userLocation : CLLocation?)-> [Earthquake] {
+        switch sortOrder {
+        case .newest:
+            return filteredEarthquakes
+            
+        case .nearest:
+            guard let userLocation  else { return filteredEarthquakes }
+
+            return filteredEarthquakes
+                .sorted{
+                    $0
+                        .distance(from: userLocation) < $1.distance(
+                            from: userLocation
+                        )
+                }
+        }
+    }
 }
+
+
+
 
 
 

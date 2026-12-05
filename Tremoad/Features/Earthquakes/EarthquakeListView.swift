@@ -23,12 +23,20 @@ struct EarthquakeListView: View {
                         .pickerStyle(.segmented)
                         .padding(.horizontal)
 
+                        Picker("Sort", selection: $viewModel.sortOrder){
+                            ForEach(SortOrder.allCases,id : \.self) { order in
+                                Text(order.title)
+                                    .tag(order)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .padding(.horizontal)
+
                         if locationManager.authorizationStatus == .denied {
                             Text("Location is off. Enable it in Settings to see distances.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
-
 
 
                     if viewModel.filteredEarthquakes.isEmpty {
@@ -38,7 +46,7 @@ struct EarthquakeListView: View {
                             description: Text("Try a lower magnitude filter.")
                         )
                     }else {
-                        List(viewModel.filteredEarthquakes){ earthquake in
+                        List(viewModel.sortedEarthquakes(userLocation: locationManager.userLocation)){ earthquake in
                             NavigationLink{
                                 EarthquakeDetailView(earthquake: earthquake, userLocation: locationManager.userLocation )
 
